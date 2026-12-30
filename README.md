@@ -1,6 +1,6 @@
 # Antigravity Custom Models
 
-## FREE Unlimited Tokens & APIs
+## Custom LLM Orchestration & Proxy Framework — FREE Unlimited Tokens & APIs
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Free Cloud Tokens](https://img.shields.io/badge/Free%20Cloud%20Tokens-12M%2B%20%2F%20Month-brightgreen.svg)](#free-unlimited-tokens--apis-december-2026)
@@ -8,7 +8,15 @@
 [![Zero Secrets](https://img.shields.io/badge/Security-Zero%20API%20Keys%20in%20Git-success.svg)](.gitignore)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-purple.svg)](#contributing--support)
 
-> **12M+ guaranteed free cloud tokens every month** + **dynamic free API pools** (Kilo Gateway, OpenRouter, Google AI Studio, NVIDIA NIM, Inferway, Cloudflare, Cohere) + **UNLIMITED offline tokens with local Ollama** — configured safely for **Google Antigravity** with **zero secrets in GitHub** and **zero Python dependencies**.
+> A **Custom LLM Orchestration & Proxy Framework** combining **12M+ guaranteed free cloud tokens every month** + **dynamic free API pools** (Kilo Gateway, OpenRouter, Google AI Studio, NVIDIA NIM, Inferway, Cloudflare, Cohere) + **UNLIMITED offline tokens with local Ollama** — configured safely for **Google Antigravity** with **zero secrets in GitHub** and **zero Python dependencies**.
+
+### Architecture at a Glance
+| Term | What It Does in This Setup |
+|---|---|
+| **Model Patching** | Safely injects the custom model dropdown into the standalone Electron Antigravity app via `antigravity-add-model` (with SHA-256 backup & `--restore`). |
+| **Custom Model Integration / Dynamic Model Routing** | Loads third-party cloud APIs and local Ollama endpoints dynamically through `custom_models.json` and the local proxy/MCP server. |
+| **Model Orchestration / Chaining** | Orders multiple cloud and offline fallback models together so you can switch or fall back cleanly without breaking your workflow. |
+| **Custom LLM Orchestration & Proxy Framework** | The combined end-to-end ecosystem uniting patching, dynamic routing, MCP tools, and multi-model orchestration. |
 
 ---
 
