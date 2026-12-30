@@ -17,7 +17,7 @@
 Open a new chat in **Google Antigravity** and paste:
 
 ```text
-Clone and set up https://github.com/SUBHAMKArM/antigravity-kilo-custom-models for me by following its README.md and running setup.ps1 (or macOS/Linux manual steps). Auto-detect my installed local Ollama models and any existing local .env API keys WITHOUT printing, hardcoding, or committing any secrets, and verify with kilo_status.
+Clone and set up https://github.com/SUBHAMKArM/antigravity-custom-models for me by following its README.md and running setup.ps1 (or macOS/Linux manual steps). Auto-detect my installed local Ollama models and any existing local .env API keys WITHOUT printing, hardcoding, or committing any secrets, and verify with kilo_status.
 ```
 
 ---
@@ -64,16 +64,16 @@ See full trace diagnostics in **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)**.
 
 ### Windows (PowerShell)
 ```powershell
-git clone https://github.com/SUBHAMKArM/antigravity-kilo-custom-models.git
-cd antigravity-kilo-custom-models
+git clone https://github.com/SUBHAMKArM/antigravity-custom-models.git
+cd antigravity-custom-models
 powershell -ExecutionPolicy Bypass -File .\setup.ps1
 ```
 Open `.env`, paste your own API keys locally (never into chat or Git), and restart **Antigravity**.
 
 ### macOS / Linux
 ```bash
-git clone https://github.com/SUBHAMKArM/antigravity-kilo-custom-models.git
-cd antigravity-kilo-custom-models
+git clone https://github.com/SUBHAMKArM/antigravity-custom-models.git
+cd antigravity-custom-models
 cp .env.example .env
 # Edit .env with your keys, then add server.py to ~/.gemini/config/mcp_config.json
 ```
