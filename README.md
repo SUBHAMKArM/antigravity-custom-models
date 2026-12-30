@@ -20,6 +20,45 @@
 
 ---
 
+## How It Works (Detailed End-to-End Architecture)
+
+```text
+User Prompt (Antigravity Desktop App)
+          │
+          ├─── Path 1: Native Model Dropdown (Model Patching)
+          │      └─ loader.js + customModelIpc.js + customPreload.js
+          │            └─ Reads ~/.gemini/antigravity/custom_models.json (enc:... keys)
+          │                  └─ Local Proxy (proxy.js + translators: openai / anthropic / google / ollama)
+          │                        ├─► Cloud Free APIs (Kilo, OpenRouter, Groq, NVIDIA NIM, Inferway, Gemini...)
+          │                        └─► Local Offline Ollama (http://localhost:11434 — UNLIMITED)
+          │
+          └─── Path 2: MCP Tool Bridge (Zero-Patch Stdio Protocol)
+                 └─ ~/.gemini/config/mcp_config.json → server.py (JSON-RPC over stdio)
+                       ├─► kilo_chat (calls Kilo AI Gateway; auto-falls back to local Ollama)
+                       ├─► kilo_list_models (fetches live available models)
+                       └─► kilo_status (health-checks Kilo Gateway + local Ollama)
+```
+
+### Step-by-Step Breakdown
+1. **Model Patching (`antigravity-add-model`):**
+   - `scripts/deploy.mjs` locates your **standalone Electron** Antigravity app (`app.asar`). It refuses to touch VS Code-based IDE builds (`app/out`).
+   - Before modifying anything, it computes **SHA-256 fingerprints** and stores a clean original backup under `.antigravity-model-patch/backups/` so you can revert anytime with `node scripts/deploy.mjs --restore`.
+   - It unpacks `app.asar`, injects modular patch files (`loader.js`, `customModelIpc.js`, `customPreload.js`, `modelStore.js`, `proxy.js`, `cryptoStore.js`), hooks `dist/preload.js`, updates `main` to `dist/loader.js`, repacks, verifies integrity, and performs an atomic swap.
+2. **Custom Model Integration / Dynamic Model Routing (`custom_models.json`):**
+   - All custom cloud and local models are declared in `~/.gemini/antigravity/custom_models.json` with `provider`, `apiUrl`, `externalModelName`, capability tags (`[Image+Text]`, `[Text Only]`, `[Offline, Text]`), and encrypted API keys (`enc:...`) copied from your local `.env`.
+   - When you pick a model in the dropdown, `proxy.js` routes the request through the matching translator (`proxy/translators/openai.js`, `anthropic.js`, `google.js`, or `ollama.js`) so third-party APIs speak the exact format Antigravity expects.
+3. **MCP Tool Bridge (`server.py`):**
+   - Registered in `~/.gemini/config/mcp_config.json` as a zero-dependency Python **stdio MCP server**.
+   - Exposes `kilo_chat`, `kilo_list_models`, and `kilo_status` directly inside chat without needing any API keys in `mcp_config.json` or Git.
+4. **Model Orchestration & Offline Fallback:**
+   - Cloud models (`Kilo Free Auto`, `NVIDIA Nemotron 3.5 Lightning Free`, `OpenRouter Free`, `Inferway Qwen4 35B`, etc.) handle heavy coding/vision tasks.
+   - If a cloud API hits rate limits, network errors, or you go offline, **local Ollama** (`qwen2.5-coder:3b`, `qwen2.5:1.5b`, `qwen2.5:0.5b`) provides **unlimited offline fallback**.
+5. **Security & Isolation:**
+   - All raw API keys live strictly in local `.env` files (ignored by `.gitignore`).
+   - Built-in Google Antigravity models stay untouched alongside your custom models; everything runs locally on your PC and talks only to the providers you configure.
+
+---
+
 ## 2-Step Setup (Windows PowerShell)
 
 > **Pick either Option A (automatic script) OR Option B (manual commands) — you do NOT need to do both.** Then finish with **Step 2**.  
