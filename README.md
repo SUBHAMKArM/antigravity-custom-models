@@ -36,10 +36,10 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1
 
 ### Step 2 (Optional): Add Models to Antigravity's Native Dropdown
 
-Uses the separate open-source dropdown patch [`L1CH7/antigravity-add-model`](https://github.com/L1CH7/antigravity-add-model) (`Apache 2.0`). Skip this step if you already installed it or only want MCP tools.
+Uses the Apache 2.0 dropdown patch fork [`SUBHAMKArM/antigravity-add-model`](https://github.com/SUBHAMKArM/antigravity-add-model) *(upstream: `vahapogut/antigravity-add-model`)*. Skip this step if you already installed it or only want MCP tools.
 
 ```powershell
-git clone https://github.com/L1CH7/antigravity-add-model.git
+git clone https://github.com/SUBHAMKArM/antigravity-add-model.git
 ```
 
 ```powershell
