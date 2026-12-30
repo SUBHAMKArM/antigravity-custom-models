@@ -12,11 +12,11 @@
 
 ---
 
-## Step-by-Step Setup (Windows PowerShell — Copy Each Line Separately)
+## 2-Step Setup (Windows PowerShell — Copy Each Line Separately)
 
 > Run each command **one at a time** (press `Enter` after each line). Never chain commands without `;` in Windows PowerShell 5.1.
 
-### Step 1: Set Up the MCP Server & Safe Templates (No App Patching)
+### Step 1: Merged Setup (MCP Server + Optional Native Model Dropdown)
 
 ```powershell
 git clone https://github.com/SUBHAMKArM/antigravity-custom-models.git
@@ -27,50 +27,40 @@ cd antigravity-custom-models
 ```
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\setup.ps1
+powershell -ExecutionPolicy Bypass -File .\setup_all.ps1
 ```
 
-*(Creates `.env` from `.env.example`, registers `"kilo-gateway"` in `~/.gemini/config/mcp_config.json`, and copies `custom_models.example.json` only if you don't already have `~/.gemini/antigravity/custom_models.json`.)*
+What `setup_all.ps1` does automatically:
+1. Creates `.env` from `.env.example` (never overwrites existing `.env`).
+2. Registers `"kilo-gateway"` in `~/.gemini/config/mcp_config.json` (zero secrets).
+3. Copies `custom_models.example.json` to `~/.gemini/antigravity/custom_models.json` only if missing.
+4. Asks if you also want the **native Model Selection dropdown patch** from [`SUBHAMKArM/antigravity-add-model`](https://github.com/SUBHAMKArM/antigravity-add-model) (`Apache 2.0` fork), then builds & runs `deploy.mjs --check` safely.
 
----
-
-### Step 2 (Optional): Add Models to Antigravity's Native Dropdown
-
-Uses the Apache 2.0 dropdown patch fork [`SUBHAMKArM/antigravity-add-model`](https://github.com/SUBHAMKArM/antigravity-add-model) *(upstream: `vahapogut/antigravity-add-model`)*. Skip this step if you already installed it or only want MCP tools.
-
+*(Prefer running dropdown commands manually? Run each on its own line:)*
 ```powershell
 git clone https://github.com/SUBHAMKArM/antigravity-add-model.git
 ```
-
 ```powershell
 cd antigravity-add-model
 ```
-
 ```powershell
 npm ci --ignore-scripts
 ```
-
 ```powershell
 npm run build
 ```
-
 ```powershell
 node scripts/deploy.mjs --check
 ```
-
-Close Antigravity completely, then run:
-
 ```powershell
 node scripts/deploy.mjs
 ```
 
-Reopen Antigravity after `PATCH INSTALLED` appears.
-
 ---
 
-### Step 3 (Final Step): Paste This Prompt Into Antigravity to Auto-Sync `.env` & Ollama
+### Step 2 (Final Step): Paste This Prompt Into Antigravity to Auto-Sync `.env` & Ollama
 
-Open a new chat in **Google Antigravity** and paste this exact prompt:
+Open a new chat in **Google Antigravity** and paste:
 
 ```text
 Configure my Antigravity custom models automatically and securely without printing, hardcoding, or committing any API keys:
@@ -138,8 +128,9 @@ See full trace diagnostics in **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)**.
 ## Included Files
 | File | Purpose |
 |---|---|
+| `setup_all.ps1` | Merged Windows installer (Step 1 MCP + optional Step 2 dropdown patch from your fork). |
+| `setup.ps1` | Standalone MCP-only Windows installer (zero secrets). |
 | `server.py` | Zero-dependency Python stdio MCP server (`kilo_chat`, `kilo_list_models`, `kilo_status`) with auto Ollama fallback. |
-| `setup.ps1` | One-command Windows installer (zero secrets). |
 | `custom_models.example.json` | Placeholder-only template with `[Image+Text]` / `[Text Only]` / `[Offline, Text]` tags. |
 | `.env.example` | Safe environment template (no real keys). |
 | `TROUBLESHOOTING.md` | Verified `HTTP 400 / 402 / 404 / 502 / 503` and Qwen `3B` trace diagnostics. |
@@ -158,5 +149,6 @@ If this helped you unlock free and offline models in **Google Antigravity**:
 
 ---
 
-## License
-MIT License — see [LICENSE](LICENSE).
+## License & Attribution
+- This repository (`server.py`, `setup.ps1`, `setup_all.ps1`, templates, docs): **MIT License** — see [LICENSE](LICENSE).
+- Optional dropdown patch fork (`SUBHAMKArM/antigravity-add-model`): **Apache 2.0 License** (original upstream attribution preserved inside that fork).
