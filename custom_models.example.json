@@ -2,8 +2,8 @@
   "models": [
     {
       "name": "models/kilo-auto-free",
-      "displayName": "Kilo Code Free Auto (Gateway)",
-      "description": "Kilo AI Gateway auto-routed free model",
+      "displayName": "Kilo Code Free Auto [Text Only]",
+      "description": "Kilo AI Gateway auto-routed free text model (do not send images)",
       "provider": "openai",
       "apiKey": "YOUR_KILO_API_KEY",
       "apiUrl": "https://ai-gateway.kilo.ai/api/v1/chat/completions",
@@ -11,18 +11,8 @@
       "encrypted": false
     },
     {
-      "name": "models/kilo-auto-frontier",
-      "displayName": "Kilo Code Frontier (Gateway)",
-      "description": "Kilo AI Gateway frontier auto-router",
-      "provider": "openai",
-      "apiKey": "YOUR_KILO_API_KEY",
-      "apiUrl": "https://ai-gateway.kilo.ai/api/v1/chat/completions",
-      "externalModelName": "kilo-auto/frontier",
-      "encrypted": false
-    },
-    {
       "name": "models/kilo-auto-efficient",
-      "displayName": "Kilo Code Efficient (Gateway)",
+      "displayName": "Kilo Code Efficient [Gateway]",
       "description": "Kilo AI Gateway cost-efficient auto-router",
       "provider": "openai",
       "apiKey": "YOUR_KILO_API_KEY",
@@ -31,17 +21,67 @@
       "encrypted": false
     },
     {
+      "name": "models/nvidia-nemotron-3-5-lightning-free",
+      "displayName": "NVIDIA Nemotron 3.5 Lightning Free [Text]",
+      "description": "Free NVIDIA Nemotron 3.5 Lightning via Kilo AI Gateway (verified text/code)",
+      "provider": "openai",
+      "apiKey": "YOUR_KILO_API_KEY",
+      "apiUrl": "https://ai-gateway.kilo.ai/api/v1/chat/completions",
+      "externalModelName": "nvidia/nemotron-3.5-lightning:free",
+      "encrypted": false
+    },
+    {
+      "name": "models/nvidia-nemotron-3-5-super-vl-free",
+      "displayName": "NVIDIA Nemotron 3.5 Super VL [Image+Text]",
+      "description": "Free NVIDIA Nemotron 3.5 Super VL via Kilo AI Gateway",
+      "provider": "openai",
+      "apiKey": "YOUR_KILO_API_KEY",
+      "apiUrl": "https://ai-gateway.kilo.ai/api/v1/chat/completions",
+      "externalModelName": "nvidia/nemotron-3.5-super-vl:free",
+      "encrypted": false
+    },
+    {
+      "name": "models/nvidia-nemotron-3-nano-omni-free",
+      "displayName": "NVIDIA Nemotron 3 Nano Omni 30B [Omni]",
+      "description": "Free NVIDIA Nemotron 3 Nano Omni 30B Reasoning via Kilo AI Gateway",
+      "provider": "openai",
+      "apiKey": "YOUR_KILO_API_KEY",
+      "apiUrl": "https://ai-gateway.kilo.ai/api/v1/chat/completions",
+      "externalModelName": "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free",
+      "encrypted": false
+    },
+    {
+      "name": "models/nvidia-direct-super-vl",
+      "displayName": "NVIDIA NIM Direct Super VL [Image+Text]",
+      "description": "NVIDIA NIM API (requires key from build.nvidia.com)",
+      "provider": "openai",
+      "apiKey": "YOUR_NVIDIA_API_KEY",
+      "apiUrl": "https://integrate.api.nvidia.com/v1/chat/completions",
+      "externalModelName": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+      "encrypted": false
+    },
+    {
+      "name": "models/openrouter-free",
+      "displayName": "OpenRouter Free [Image+Text]",
+      "description": "OpenRouter free router (supports image+text models; key from openrouter.ai/settings/keys)",
+      "provider": "openai",
+      "apiKey": "YOUR_OPENROUTER_API_KEY",
+      "apiUrl": "https://openrouter.ai/api/v1/chat/completions",
+      "externalModelName": "openrouter/free",
+      "encrypted": false
+    },
+    {
       "name": "models/qwen2-5-coder-3b",
-      "displayName": "Qwen 2.5 Coder 3B (Offline Ollama)",
-      "description": "Local offline coding model installed in Ollama",
+      "displayName": "Qwen 2.5 Coder 3B [Offline, Text]",
+      "description": "Local offline coding model installed in Ollama (use short direct prompts)",
       "provider": "ollama",
       "apiUrl": "http://localhost:11434/v1/chat/completions",
-      "externalModelName": "huihui_ai/qwen2.5-coder-abliterate:3b",
+      "externalModelName": "qwen2.5-coder:3b",
       "encrypted": false
     },
     {
       "name": "models/qwen2-5-1-5b",
-      "displayName": "Qwen 2.5 1.5B (Offline Ollama)",
+      "displayName": "Qwen 2.5 1.5B [Offline, Text]",
       "description": "Local offline general model installed in Ollama",
       "provider": "ollama",
       "apiUrl": "http://localhost:11434/v1/chat/completions",
@@ -50,31 +90,11 @@
     },
     {
       "name": "models/qwen2-5-0-5b",
-      "displayName": "Qwen 2.5 0.5B (Offline Ollama)",
+      "displayName": "Qwen 2.5 0.5B [Offline, Text]",
       "description": "Ultra-fast local offline fallback model in Ollama",
       "provider": "ollama",
       "apiUrl": "http://localhost:11434/v1/chat/completions",
       "externalModelName": "qwen2.5:0.5b",
-      "encrypted": false
-    },
-    {
-      "name": "models/gpt-4o",
-      "displayName": "GPT-4o (OpenAI via Proxy)",
-      "description": "OpenAI GPT-4o model redirected through proxy",
-      "provider": "openai",
-      "apiKey": "YOUR_OPENAI_API_KEY",
-      "apiUrl": "https://api.openai.com/v1/chat/completions",
-      "externalModelName": "gpt-4o",
-      "encrypted": false
-    },
-    {
-      "name": "models/claude-3-5-sonnet",
-      "displayName": "Claude 3.5 Sonnet (Anthropic via Proxy)",
-      "description": "Anthropic Claude 3.5 Sonnet model redirected through proxy",
-      "provider": "anthropic",
-      "apiKey": "YOUR_ANTHROPIC_API_KEY",
-      "apiUrl": "https://api.anthropic.com/v1/messages",
-      "externalModelName": "claude-3-5-sonnet-latest",
       "encrypted": false
     }
   ]
