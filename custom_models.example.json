@@ -1,0 +1,81 @@
+{
+  "models": [
+    {
+      "name": "models/kilo-auto-free",
+      "displayName": "Kilo Code Free Auto (Gateway)",
+      "description": "Kilo AI Gateway auto-routed free model",
+      "provider": "openai",
+      "apiKey": "YOUR_KILO_API_KEY",
+      "apiUrl": "https://ai-gateway.kilo.ai/api/v1/chat/completions",
+      "externalModelName": "kilo-auto/free",
+      "encrypted": false
+    },
+    {
+      "name": "models/kilo-auto-frontier",
+      "displayName": "Kilo Code Frontier (Gateway)",
+      "description": "Kilo AI Gateway frontier auto-router",
+      "provider": "openai",
+      "apiKey": "YOUR_KILO_API_KEY",
+      "apiUrl": "https://ai-gateway.kilo.ai/api/v1/chat/completions",
+      "externalModelName": "kilo-auto/frontier",
+      "encrypted": false
+    },
+    {
+      "name": "models/kilo-auto-efficient",
+      "displayName": "Kilo Code Efficient (Gateway)",
+      "description": "Kilo AI Gateway cost-efficient auto-router",
+      "provider": "openai",
+      "apiKey": "YOUR_KILO_API_KEY",
+      "apiUrl": "https://ai-gateway.kilo.ai/api/v1/chat/completions",
+      "externalModelName": "kilo-auto/efficient",
+      "encrypted": false
+    },
+    {
+      "name": "models/qwen2-5-coder-3b",
+      "displayName": "Qwen 2.5 Coder 3B (Offline Ollama)",
+      "description": "Local offline coding model installed in Ollama",
+      "provider": "ollama",
+      "apiUrl": "http://localhost:11434/v1/chat/completions",
+      "externalModelName": "huihui_ai/qwen2.5-coder-abliterate:3b",
+      "encrypted": false
+    },
+    {
+      "name": "models/qwen2-5-1-5b",
+      "displayName": "Qwen 2.5 1.5B (Offline Ollama)",
+      "description": "Local offline general model installed in Ollama",
+      "provider": "ollama",
+      "apiUrl": "http://localhost:11434/v1/chat/completions",
+      "externalModelName": "qwen2.5:1.5b",
+      "encrypted": false
+    },
+    {
+      "name": "models/qwen2-5-0-5b",
+      "displayName": "Qwen 2.5 0.5B (Offline Ollama)",
+      "description": "Ultra-fast local offline fallback model in Ollama",
+      "provider": "ollama",
+      "apiUrl": "http://localhost:11434/v1/chat/completions",
+      "externalModelName": "qwen2.5:0.5b",
+      "encrypted": false
+    },
+    {
+      "name": "models/gpt-4o",
+      "displayName": "GPT-4o (OpenAI via Proxy)",
+      "description": "OpenAI GPT-4o model redirected through proxy",
+      "provider": "openai",
+      "apiKey": "YOUR_OPENAI_API_KEY",
+      "apiUrl": "https://api.openai.com/v1/chat/completions",
+      "externalModelName": "gpt-4o",
+      "encrypted": false
+    },
+    {
+      "name": "models/claude-3-5-sonnet",
+      "displayName": "Claude 3.5 Sonnet (Anthropic via Proxy)",
+      "description": "Anthropic Claude 3.5 Sonnet model redirected through proxy",
+      "provider": "anthropic",
+      "apiKey": "YOUR_ANTHROPIC_API_KEY",
+      "apiUrl": "https://api.anthropic.com/v1/messages",
+      "externalModelName": "claude-3-5-sonnet-latest",
+      "encrypted": false
+    }
+  ]
+}

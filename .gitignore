@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+custom_models.json
+*.bak
+*.log
+__pycache__/
+.venv/
+venv/
+*.pyc
