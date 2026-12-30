@@ -12,11 +12,14 @@
 
 ---
 
-## 2-Step Setup (Windows PowerShell — Copy Each Line Separately)
+## 2-Step Setup (Windows PowerShell)
 
-> Run each command **one at a time** (press `Enter` after each line). Never chain commands without `;` in Windows PowerShell 5.1.
+> **Pick either Option A (automatic script) OR Option B (manual commands) — you do NOT need to do both.** Then finish with **Step 2**.  
+> Always run PowerShell commands **one line at a time** (press `Enter` after each line). Never chain commands without `;` in Windows PowerShell 5.1.
 
-### Step 1: Merged Setup (MCP Server + Optional Native Model Dropdown)
+### Step 1 — Option A (Recommended): Automatic All-in-One Script (`setup_all.ps1`)
+
+Clone this repo (or download the repo ZIP and extract it), then run `setup_all.ps1`:
 
 ```powershell
 git clone https://github.com/SUBHAMKArM/antigravity-custom-models.git
@@ -30,13 +33,20 @@ cd antigravity-custom-models
 powershell -ExecutionPolicy Bypass -File .\setup_all.ps1
 ```
 
-What `setup_all.ps1` does automatically:
+What `setup_all.ps1` does automatically (just answer `y` or `N` when prompted):
 1. Creates `.env` from `.env.example` (never overwrites existing `.env`).
 2. Registers `"kilo-gateway"` in `~/.gemini/config/mcp_config.json` (zero secrets).
 3. Copies `custom_models.example.json` to `~/.gemini/antigravity/custom_models.json` only if missing.
-4. Asks if you also want the **native Model Selection dropdown patch** from [`SUBHAMKArM/antigravity-add-model`](https://github.com/SUBHAMKArM/antigravity-add-model) (`Apache 2.0` fork), then builds & runs `deploy.mjs --check` safely.
+4. *(Optional)* If you answer **`y`** for the **native Model Selection dropdown patch**, it checks `git`, `Node.js >= 22.12.0`, and `npm`, clones [`SUBHAMKArM/antigravity-add-model`](https://github.com/SUBHAMKArM/antigravity-add-model) (`Apache 2.0` fork), runs `npm ci --ignore-scripts`, `npm run build`, and `node scripts/deploy.mjs --check`, then asks whether Antigravity is closed before running `node scripts/deploy.mjs`.
 
-*(Prefer running dropdown commands manually? Run each on its own line:)*
+> **If you used Option A and answered `y`, skip Option B completely — the dropdown patch is already done.**
+
+---
+
+### Step 1 — Option B (Manual Alternative — Only if NOT using Option A for the dropdown patch)
+
+If you prefer running the dropdown patch commands manually instead of letting `setup_all.ps1` do it, run each line separately (standalone Electron Antigravity app only):
+
 ```powershell
 git clone https://github.com/SUBHAMKArM/antigravity-add-model.git
 ```
@@ -58,7 +68,7 @@ node scripts/deploy.mjs
 
 ---
 
-### Step 2 (Final Step): Paste This Prompt Into Antigravity to Auto-Sync `.env` & Ollama
+### Step 2 (Final Step — After Option A or Option B): Paste This Prompt Into Antigravity
 
 Open a new chat in **Google Antigravity** and paste:
 
@@ -128,7 +138,7 @@ See full trace diagnostics in **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)**.
 ## Included Files
 | File | Purpose |
 |---|---|
-| `setup_all.ps1` | Merged Windows installer (Step 1 MCP + optional Step 2 dropdown patch from your fork). |
+| `setup_all.ps1` | Merged Windows installer (Step 1 MCP + optional Step 2 dropdown patch with `git`, `Node >= 22.12.0`, and `npm` pre-checks). |
 | `setup.ps1` | Standalone MCP-only Windows installer (zero secrets). |
 | `server.py` | Zero-dependency Python stdio MCP server (`kilo_chat`, `kilo_list_models`, `kilo_status`) with auto Ollama fallback. |
 | `custom_models.example.json` | Placeholder-only template with `[Image+Text]` / `[Text Only]` / `[Offline, Text]` tags. |
