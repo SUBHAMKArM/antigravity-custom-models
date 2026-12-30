@@ -25,14 +25,14 @@
 ```text
 User Prompt (Antigravity Desktop App)
           │
-          ├─── Path 1: Native Model Dropdown (Model Patching)
+          ├─── Path 1: Native Model Dropdown (Uses antigravity-add-model Patch)
           │      └─ loader.js + customModelIpc.js + customPreload.js
           │            └─ Reads ~/.gemini/antigravity/custom_models.json (enc:... keys)
           │                  └─ Local Proxy (proxy.js + translators: openai / anthropic / google / ollama)
           │                        ├─► Cloud Free APIs (Kilo, OpenRouter, Groq, NVIDIA NIM, Inferway, Gemini...)
           │                        └─► Local Offline Ollama (http://localhost:11434 — UNLIMITED)
           │
-          └─── Path 2: MCP Tool Bridge (Zero-Patch Stdio Protocol)
+          └─── Path 2: MCP Tool Bridge (Standalone Stdio Protocol — no app.asar patch needed for this path)
                  └─ ~/.gemini/config/mcp_config.json → server.py (JSON-RPC over stdio)
                        ├─► kilo_chat (calls Kilo AI Gateway; auto-falls back to local Ollama)
                        ├─► kilo_list_models (fetches live available models)
