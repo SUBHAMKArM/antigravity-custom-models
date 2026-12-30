@@ -8,16 +8,92 @@
 [![Zero Secrets](https://img.shields.io/badge/Security-Zero%20API%20Keys%20in%20Git-success.svg)](.gitignore)
 [![PRs Welcome](https://img.shields.io/badge/PRs-Welcome-purple.svg)](#contributing--support)
 
-> **12M+ guaranteed free cloud tokens every month** + **dynamic free API pools** (Kilo Gateway, OpenRouter, Google AI Studio, NVIDIA NIM, Inferway, Cloudflare, Cohere) + **UNLIMITED offline tokens with local Ollama** — all configured cleanly for **Google Antigravity** with **zero secrets in GitHub** and **zero Python dependencies**.
+> **12M+ guaranteed free cloud tokens every month** + **dynamic free API pools** (Kilo Gateway, OpenRouter, Google AI Studio, NVIDIA NIM, Inferway, Cloudflare, Cohere) + **UNLIMITED offline tokens with local Ollama** — configured safely for **Google Antigravity** with **zero secrets in GitHub** and **zero Python dependencies**.
 
 ---
 
-## Paste One Link Into Antigravity — Auto Setup
+## Step-by-Step Setup (Windows PowerShell — Copy Each Line Separately)
 
-Open a new chat in **Google Antigravity** and paste:
+> Run each command **one at a time** (press `Enter` after each line). Never chain commands without `;` in Windows PowerShell 5.1.
+
+### Step 1: Set Up the MCP Server & Safe Templates (No App Patching)
+
+```powershell
+git clone https://github.com/SUBHAMKArM/antigravity-custom-models.git
+```
+
+```powershell
+cd antigravity-custom-models
+```
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\setup.ps1
+```
+
+*(Creates `.env` from `.env.example`, registers `"kilo-gateway"` in `~/.gemini/config/mcp_config.json`, and copies `custom_models.example.json` only if you don't already have `~/.gemini/antigravity/custom_models.json`.)*
+
+---
+
+### Step 2 (Optional): Add Models to Antigravity's Native Dropdown
+
+Uses the separate open-source dropdown patch [`L1CH7/antigravity-add-model`](https://github.com/L1CH7/antigravity-add-model) (`Apache 2.0`). Skip this step if you already installed it or only want MCP tools.
+
+```powershell
+git clone https://github.com/L1CH7/antigravity-add-model.git
+```
+
+```powershell
+cd antigravity-add-model
+```
+
+```powershell
+npm ci --ignore-scripts
+```
+
+```powershell
+npm run build
+```
+
+```powershell
+node scripts/deploy.mjs --check
+```
+
+Close Antigravity completely, then run:
+
+```powershell
+node scripts/deploy.mjs
+```
+
+Reopen Antigravity after `PATCH INSTALLED` appears.
+
+---
+
+### Step 3 (Final Step): Paste This Prompt Into Antigravity to Auto-Sync `.env` & Ollama
+
+Open a new chat in **Google Antigravity** and paste this exact prompt:
 
 ```text
-Clone and set up https://github.com/SUBHAMKArM/antigravity-custom-models for me by following its README.md and running setup.ps1 (or macOS/Linux manual steps). Auto-detect my installed local Ollama models and any existing local .env API keys WITHOUT printing, hardcoding, or committing any secrets, and verify with kilo_status.
+Configure my Antigravity custom models automatically and securely without printing, hardcoding, or committing any API keys:
+
+1. Scan my local `.env` files for existing AI API keys (e.g. KILO_API_KEY, NVIDIA_API_KEY, OPENROUTER_API_KEY, CODINGAPI_API_KEY, INFERWAY_API_KEY, META_API_KEY, GROQ_API_KEY). Never print or log any secret values.
+2. Check my installed local Ollama models via `http://127.0.0.1:11434/api/tags` (if Ollama is running).
+3. Update `~/.gemini/antigravity/custom_models.json` (preserving any existing entries and saving a backup first) with:
+   - All valid cloud APIs found in my `.env` files (use `qwen/qwen4-35b-a3b-uncensored` for Inferway's free daily uncensored model, `openrouter/free` for OpenRouter, `kilo-auto/free` and `nvidia/nemotron-3.5-lightning:free` for Kilo Gateway).
+   - All locally installed Ollama models (`provider: "ollama"`, `http://localhost:11434/v1/chat/completions`).
+   - Clear capability tags in `displayName`: `[Image+Text]`, `[Text Only]`, or `[Offline, Text]`.
+4. Verify `.gitignore` excludes `.env`, `custom_models.json`, `*.bak`, and `*.log`.
+5. Run `kilo_status` (and a lightweight `/models` check for each detected provider) and show me a clean status table with zero secrets exposed.
+```
+
+---
+
+## macOS / Linux Manual Setup
+
+```bash
+git clone https://github.com/SUBHAMKArM/antigravity-custom-models.git
+cd antigravity-custom-models
+cp .env.example .env
+# Edit .env with your keys locally, then add server.py to ~/.gemini/config/mcp_config.json
 ```
 
 ---
@@ -39,8 +115,7 @@ Clone and set up https://github.com/SUBHAMKArM/antigravity-custom-models for me 
 | **Cerebras (30d Trial)** | `$5` credit · `1M` tokens/day on GPT-OSS 120B | **Up to ~30M (30d)** | **Yes** | [cloud.cerebras.ai](https://cloud.cerebras.ai) |
 
 > **Total Free Stack (No Card Required):** **`~12M+` guaranteed cloud tokens/month** (`Groq` + `Vaaya`) + **dynamic free API pools** (`Kilo` + `OpenRouter` + `Gemini` + `NVIDIA NIM` + `Inferway` + `Cloudflare` + `Cohere`) + **UNLIMITED offline tokens** (`Ollama`).  
-> *Limits change often — always verify each provider's docs. Source checked Dec 2026: [vaaya.ai/blog/free-llm-api](https://vaaya.ai/blog/free-llm-api).*  
-> *Paid-only / retired as of Dec 2026:* GitHub Models *(retired July 30, 2026)*, Mistral API, DeepSeek direct API, OpenAI direct API, Hugging Face Inference Providers *(PRO $2/mo)*.
+> *Limits change often — always verify each provider's docs. Source checked Dec 2026: [vaaya.ai/blog/free-llm-api](https://vaaya.ai/blog/free-llm-api).*
 
 ---
 
@@ -60,26 +135,6 @@ See full trace diagnostics in **[TROUBLESHOOTING.md](TROUBLESHOOTING.md)**.
 
 ---
 
-## Quick Setup
-
-### Windows (PowerShell)
-```powershell
-git clone https://github.com/SUBHAMKArM/antigravity-custom-models.git
-cd antigravity-custom-models
-powershell -ExecutionPolicy Bypass -File .\setup.ps1
-```
-Open `.env`, paste your own API keys locally (never into chat or Git), and restart **Antigravity**.
-
-### macOS / Linux
-```bash
-git clone https://github.com/SUBHAMKArM/antigravity-custom-models.git
-cd antigravity-custom-models
-cp .env.example .env
-# Edit .env with your keys, then add server.py to ~/.gemini/config/mcp_config.json
-```
-
----
-
 ## Included Files
 | File | Purpose |
 |---|---|
@@ -94,18 +149,12 @@ cp .env.example .env
 
 ---
 
-## Security Guarantee
-- **Zero API keys, tokens, or credentials** are committed to this repository.
-- `.gitignore` strictly blocks `.env`, `custom_models.json`, `*.bak`, and `*.log`.
-- Never commit real keys or paste them into Issues / Pull Requests.
-
----
-
 ## Contributing & Support
 If this helped you unlock free and offline models in **Google Antigravity**:
 - **Star this repo** (`⭐`) so more developers can discover it!
 - **Open an Issue** to share updated free-tier token limits or request new providers.
 - **Submit a Pull Request (PR)** — `setup.sh` for macOS/Linux, new free API templates, and multi-provider fallback routers are very welcome!
+- **Never include real API keys** in Issues, PRs, or commits.
 
 ---
 
