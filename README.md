@@ -75,7 +75,7 @@ Open a new chat in **Google Antigravity** and paste:
 ```text
 Configure my Antigravity custom models automatically and securely without printing, hardcoding, or committing any API keys:
 
-1. Scan my local `.env` files for existing AI API keys (e.g. KILO_API_KEY, NVIDIA_API_KEY, OPENROUTER_API_KEY, CODINGAPI_API_KEY, INFERWAY_API_KEY, META_API_KEY, GROQ_API_KEY). Never print or log any secret values.
+1. Scan my local `.env` files for existing AI API keys (e.g. KILO_API_KEY, NVIDIA_API_KEY, OPENROUTER_API_KEY, CODINGAPI_API_KEY, INFERWAY_API_KEY, META_API_KEY, GROQ_API_KEY, VAAYA_API_KEY, GEMINI_API_KEY). Never print or log any secret values.
 2. Check my installed local Ollama models via `http://127.0.0.1:11434/api/tags` (if Ollama is running).
 3. Update `~/.gemini/antigravity/custom_models.json` (preserving any existing entries and saving a backup first) with:
    - All valid cloud APIs found in my `.env` files (use `qwen/qwen4-35b-a3b-uncensored` for Inferway's free daily uncensored model, `openrouter/free` for OpenRouter, `kilo-auto/free` and `nvidia/nemotron-3.5-lightning:free` for Kilo Gateway).
@@ -83,6 +83,17 @@ Configure my Antigravity custom models automatically and securely without printi
    - Clear capability tags in `displayName`: `[Image+Text]`, `[Text Only]`, or `[Offline, Text]`.
 4. Verify `.gitignore` excludes `.env`, `custom_models.json`, `*.bak`, and `*.log`.
 5. Run `kilo_status` (and a lightweight `/models` check for each detected provider) and show me a clean status table with zero secrets exposed.
+6. For EVERY API key that is MISSING from my `.env`, show me a table with the direct signup / API-key link so I can log in, copy my key, and paste it safely into my local `.env` file (never ask me to commit keys to Git):
+   - Kilo AI Gateway: https://kilo.ai
+   - Groq (~6M tokens/mo free): https://console.groq.com/keys
+   - Vaaya (~6M tokens/mo free): https://vaaya.ai/free-llm-api
+   - OpenRouter (:free models): https://openrouter.ai/settings/keys
+   - Google AI Studio (Gemini): https://aistudio.google.com/apikey
+   - NVIDIA NIM: https://build.nvidia.com
+   - Inferway AI (free daily Qwen4 35B): https://inferway.ai
+   - Cloudflare Workers AI: https://dash.cloudflare.com
+   - Cohere (trial): https://dashboard.cohere.com/api-keys
+   - Ollama (unlimited offline): https://ollama.com/download
 ```
 
 ---
